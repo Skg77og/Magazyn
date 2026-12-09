@@ -98,7 +98,7 @@ f('Zaspa na kracie').nw='Lodowa czapa i skrzynie zasłaniają kratę — zrzuć 
 Object.assign(f('Wigilijny ruch'),{cg:[[560,90,190,0,0,'a'],[705,90,190,0,0,'b'],[850,90,190,0,0,'c']],q:'ma sb tc wa sb wc ta mb sc wa tb mc sa wb tc ma sb wc ta mb sc',dem:lid(560,90,190,1).concat(lid(705,90,190,1),lid(850,90,190,1)),nw:'Wigilia: 3 kierunki (A Warszawa, B Kraków, C Poznań) — zdejmij pokrywy'});
 }
 const dl=()=>Math.min(12,[0,0,4][L.m|0]+loc(lvl));
-const MIS=[{n:'Do roboty',l:['8 plansz na rozgrzewkę.','Tylko bomba i wózek.','Finał: szczur mutant.']},{n:'Nocna zmiana',l:['14 plansz z narzędziami.','Wiatr, szczury, nietoperze.','Finał: Dyrektor magazynu.']},{n:'Świąteczna jazda',l:['10 świątecznych plansz.','Ożywione ciasteczka, sanie, renifery.','Finał: Grinch.']}];
+const MIS=[{n:'Do roboty',l:['Pierwszy dzień w magazynie.','Spokojnie… na razie.']},{n:'Nocna zmiana',l:['Gdy gasną światła,','zaczyna się prawdziwa robota.']},{n:'Świąteczna jazda',l:['Magazyn pachnie piernikiem.','Ktoś tu nie lubi świąt…']}];
 MIS.forEach((m,i)=>m.ids=LV.map((l,j)=>l.m===i?j:-1).filter(j=>j>=0));
 const loc=i=>MIS[LV[i].m].ids.indexOf(i);
 const isLast=i=>loc(i)===MIS[LV[i].m].ids.length-1;
@@ -208,7 +208,7 @@ c.addEventListener('pointerdown',e=>{
   if(paused){paused=false;return}
   if(state==='play'&&p.y>490){if(Math.hypot(p.x-PAUSE.x,p.y-PAUSE.y)<24){paused=true;return}for(const b of toolbar())if(Math.hypot(p.x-b.x,p.y-b.y)<24){if(b.id==='bomb')addBomb();else if(b.id==='help')useHelp();else applyMod(b.id);return}}
   if(p.y<60&&p.x>770&&state!=='menu'){if(p.x<830)leaveRun();else if(p.x<890)mute=!mute;else build();return}
-  if(state==='menu'){if(showRank){showRank=false;return}if(p.x<190&&p.y<40){god=!god;return}if(p.y>503){showRank=true;return}if(curM===null){MIS.forEach((m,mi)=>{const c=mcard(mi);if(missionOpen(mi)&&p.x>c.x&&p.x<c.x+c.w&&p.y>c.y&&p.y<c.y+c.h)curM=mi});return}if(p.x>W-130&&p.y<44){curM=null;return}MIS[curM].ids.forEach((gi,j)=>{const t=tile(j);if(unlocked(gi)&&p.x>t.x&&p.x<t.x+t.w&&p.y>t.y&&p.y<t.y+t.h){lvl=gi;lives=3;runScore=0;build()}});return}
+  if(state==='menu'){if(showRank){showRank=false;return}if(p.y>503){showRank=true;return}if(curM===null){MIS.forEach((m,mi)=>{const c=mcard(mi);if(missionOpen(mi)&&p.x>c.x&&p.x<c.x+c.w&&p.y>c.y&&p.y<c.y+c.h)curM=mi});return}if(p.x>W-130&&p.y<44){curM=null;return}MIS[curM].ids.forEach((gi,j)=>{const t=tile(j);if(unlocked(gi)&&p.x>t.x&&p.x<t.x+t.w&&p.y>t.y&&p.y<t.y+t.h){lvl=gi;lives=3;runScore=0;build()}});return}
   if(state==='win'){if(winT>110&&p.x>380&&p.x<580&&p.y>345&&p.y<385)advance();return}
   if(state==='over'){if(p.x>380&&p.x<580&&p.y>345&&p.y<385){try{navigator.clipboard.writeText(myNick()+';'+runScore+';'+(lvl+1))}catch(e){}copied=true;return}runScore=0;state='menu';return}
   if(state==='lose'){build();return}
@@ -231,7 +231,7 @@ c.addEventListener('pointerup',()=>{
   Body.setStatic(par,false);Body.setVelocity(par,{x:dx*K*(par.sf||1),y:dy*K*(par.sf||1)});Body.setAngularVelocity(par,(Math.random()-.5)*.08);
   tFly=0;par.flying=true;par.born=frames;snd(200,.25,'sawtooth',.05,700);
 });
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k===' '){e.preventDefault();if(state==='play'&&!paused)flightAction();else if(state==='win'&&winT>110)advance()}if(k==='enter'&&state==='win'&&winT>110)advance();if(k==='m')mute=!mute;if(state==='play'&&k.length===1&&'12345'.includes(k))applyMod(AMK[+k-1]);if(k==='g')god=!god;if(k==='n'&&god&&eng&&state!=='menu'){const m=MIS[LV[lvl].m];lvl=m.ids[(m.ids.indexOf(lvl)+1)%m.ids.length];build()}if(k==='p'&&state==='play')paused=!paused;if(k==='b'&&state==='play')addBomb();if(k==='v'&&state==='play')useHelp();if(k==='escape')leaveRun();if(k==='r'&&eng&&state!=='menu')build()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k===' '){e.preventDefault();if(state==='play'&&!paused)flightAction();else if(state==='win'&&winT>110)advance()}if(k==='enter'&&state==='win'&&winT>110)advance();if(k==='m')mute=!mute;if(state==='play'&&k.length===1&&'12345'.includes(k))applyMod(AMK[+k-1]);if(k==='n'&&god&&eng&&state!=='menu'){const m=MIS[LV[lvl].m];lvl=m.ids[(m.ids.indexOf(lvl)+1)%m.ids.length];build()}if(k==='p'&&state==='play')paused=!paused;if(k==='b'&&state==='play')addBomb();if(k==='v'&&state==='play')useHelp();if(k==='escape')leaveRun();if(k==='r'&&eng&&state!=='menu')build()});
 function update(){
   if(state==='win')winT++;
   {const fp=par&&par.flying?par:null,tg=fp?Math.max(0,Math.min(1,(fp.position.x-A.x)/650)):0;camP+=(tg-camP)*.06}
@@ -555,7 +555,7 @@ function frame(){
     g.fillStyle='rgba(10,12,18,.6)';rr(352,10,130,50,12);g.fill();g.fillStyle='#fff';g.font='bold 15px system-ui';
     g.fillText('Wynik '+score,366,30);g.fillText('Paczki '+(queue.filter(t=>t!=='B').length+(par&&!par.bomb?1:0))+(combo>1?'   ×'+combo:''),366,50);if(L.wt&&par&&!par.bomb){g.fillStyle='rgba(10,12,18,.6)';rr(488,10,168,50,12);g.fill();g.fillStyle=par.kg>2.6?'#ffb347':par.kg<1.5?'#9ad1ff':'#fff';g.font='bold 13px system-ui';g.textAlign='left';g.fillText('Waga '+par.kg.toFixed(1)+' kg',500,30);g.font='12px system-ui';g.fillText(par.kg>2.6?'ciężka: poleci krócej':par.kg<1.5?'lekka: dalej, wiatr znosi':'normalna (ref. 2 kg)',500,50)}
     {const wd=windNow();if(Math.abs(wd)>.04){g.fillStyle=gust.dur?'#ffd23f':'#fff';g.fillText((gust.dur?'PORYW ':'Wiatr ')+(wd<0?'←':'→')+' '+Math.abs(wd*10).toFixed(0),24,124)}}
-    btn(780,'☰');btn(838,mute?'✕':'♪');btn(896,'↻');drawNick();drawOrder();drawAmmo();if(god){g.fillStyle='#7dff8a';g.font='bold 11px system-ui';g.textAlign='left';g.fillText('TRYB TESTOWY · N = następny poziom · G = wyłącz',10,534)}
+    btn(780,'☰');btn(838,mute?'✕':'♪');btn(896,'↻');drawNick();drawOrder();drawAmmo();if(god){g.fillStyle='#7dff8a';g.font='bold 11px system-ui';g.textAlign='left';g.fillText('TRYB TESTOWY · N = następny poziom',10,534)}
   }
   if(state!=='play'&&!(state==='win'&&winT<=110))overlay();
   if(paused){g.fillStyle='rgba(8,10,16,.6)';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='bold 40px system-ui';g.textAlign='center';g.fillText('PAUZA (P)',W/2,270)}g.restore();
@@ -740,7 +740,7 @@ function drawMenuBody(){
   }else{
     MIS[curM].ids.forEach((gi,j)=>{const t=tile(j),ok=unlocked(gi),l=LV[gi];
       g.fillStyle=ok?'rgba(242,183,5,.16)':'rgba(255,255,255,.06)';rr(t.x,t.y,t.w,t.h,12);g.fill();g.strokeStyle=ok?'#f2b705':'#555';g.lineWidth=2;g.stroke();
-      g.fillStyle=ok?'#fff':'#777';g.font='bold 24px system-ui';g.textAlign='left';g.fillText(ok?j+1:'🔒',t.x+14,t.y+38);g.textAlign='center';g.font='12px system-ui';g.fillText(l.n,t.x+t.w/2+14,t.y+22);
+      g.fillStyle=ok?'#fff':'#777';g.font='bold 24px system-ui';g.textAlign='left';g.fillText(ok?j+1:'🔒',t.x+14,t.y+38);g.textAlign='center';g.font='12px system-ui';g.fillText(ok?l.n:'???',t.x+t.w/2+14,t.y+22);
       if(ok)medal(t.x+t.w/2+14,t.y+46,9,prog.s[gi]||0);else{g.fillStyle='#777';g.fillText('zablokowany',t.x+t.w/2+14,t.y+46)}});
     g.fillStyle='rgba(255,255,255,.12)';rr(W-126,10,114,30,10);g.fill();g.fillStyle='#fff';g.font='bold 13px system-ui';g.textAlign='center';g.fillText('‹ MISJE',W-69,30);
   }
@@ -830,7 +830,7 @@ function rankScreen(){
 function overlay(){
   g.fillStyle='rgba(8,10,16,.78)';g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#f2b705';g.font='bold 46px system-ui';
   if(state==='menu'){
-    if(showRank){rankScreen();return}g.fillStyle=god?'#7dff8a':'#888';g.font='bold 12px system-ui';g.textAlign='left';g.fillText(' '+(god?'':'')+' ',16,28);g.textAlign='center';g.fillStyle='#f2b705';g.font='bold 46px system-ui';g.fillText('PACZKOMAT',W/2,110);g.fillStyle='#fff';g.font='18px system-ui';g.fillText(curM===null?'Wybierz misję':'MISJA '+(curM+1)+': '+MIS[curM].n.toUpperCase(),W/2,160);drawMenuBody();g.fillStyle='#f2b705';g.font='bold 16px system-ui';g.fillText('🏆 Ranking  ·  nick: '+myNick(),W/2,525);
+    if(showRank){rankScreen();return}if(god){g.fillStyle='#7dff8a';g.font='bold 12px system-ui';g.textAlign='left';g.fillText('TRYB TESTOWY',16,28)}g.textAlign='center';g.fillStyle='#f2b705';g.font='bold 46px system-ui';g.fillText('PACZKOMAT',W/2,110);g.fillStyle='#fff';g.font='18px system-ui';g.fillText(curM===null?'Wybierz misję':'MISJA '+(curM+1)+': '+MIS[curM].n.toUpperCase(),W/2,160);drawMenuBody();g.fillStyle='#f2b705';g.font='bold 16px system-ui';g.fillText('🏆 Ranking  ·  nick: '+myNick(),W/2,525);
     return}
   g.fillText(state==='win'?'Ładunek wysłany!':state==='over'?'KONIEC ZMIANY':'Krata niepełna…',W/2,200);g.fillStyle='#fff';g.font='20px system-ui';
   if(state==='win'){medal(W/2,252,24,stars);g.fillStyle='#fff';g.font='bold 18px system-ui';g.fillText(['','BRĄZOWY MEDAL','SREBRNY MEDAL','ZŁOTY MEDAL'][stars],W/2,298);if(newU){g.fillStyle='#7dff8a';g.fillText('Odblokowano: '+newU,W/2,425)}g.fillStyle='#fff';g.font='20px system-ui';g.fillText('Wynik '+score+' (razem '+runScore+')',W/2,330);g.fillStyle='#f2b705';rr(380,345,200,40,10);g.fill();g.fillStyle='#222';g.font='bold 16px system-ui';g.fillText(isLast(lvl)?'Zakończ misję':'Graj dalej',480,371);g.fillStyle='#bbb';g.font='13px system-ui';g.fillText('★ ukończenie · ★★ zapas paczek · ★★★ bez stłuczek i zgryzionych'+(bad?'  (strat: '+bad+')':''),W/2,415)}
