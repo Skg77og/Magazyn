@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0e14">
-<title>PACZKOMAT: Zmiana Nocna</title>
+<title>PACZKOMULATOR MAGAZYNOWY</title>
 <style>
 :root{--bg:#dfe3e8;--fg:#1d2330;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--fg:#e6e8ee}}
@@ -840,7 +840,7 @@ function rankScreen(){
 function overlay(){
   g.fillStyle='rgba(8,10,16,.78)';g.fillRect(-pad,0,CW,H);g.textAlign='center';g.fillStyle='#f2b705';g.font='bold 46px system-ui';
   if(state==='menu'){
-    if(showRank){rankScreen();return}if(god){g.fillStyle='#7dff8a';g.font='bold 12px system-ui';g.textAlign='left';g.fillText('TRYB TESTOWY',16,28)}g.textAlign='center';g.fillStyle='#f2b705';g.font='bold 46px system-ui';g.fillText('PACZKOMAT',W/2,110);g.fillStyle='#fff';g.font='18px system-ui';g.fillText(curM===null?'Wybierz misję':'MISJA '+(curM+1)+': '+MIS[curM].n.toUpperCase(),W/2,160);drawMenuBody();g.fillStyle='#f2b705';g.font='bold 16px system-ui';g.fillText('🏆 Ranking  ·  nick: '+myNick(),W/2,525);
+    if(showRank){rankScreen();return}if(god){g.fillStyle='#7dff8a';g.font='bold 12px system-ui';g.textAlign='left';g.fillText('TRYB TESTOWY',16,28)}g.textAlign='center';g.fillStyle='#f2b705';g.font='bold 46px system-ui';g.fillText('PACZKOMULATOR MAGAZYNOWY',W/2,110);g.fillStyle='#fff';g.font='18px system-ui';g.fillText(curM===null?'Wybierz misję':'MISJA '+(curM+1)+': '+MIS[curM].n.toUpperCase(),W/2,160);drawMenuBody();g.fillStyle='#f2b705';g.font='bold 16px system-ui';g.fillText('🏆 Ranking  ·  nick: '+myNick(),W/2,525);
     return}
   g.fillText(state==='win'?'Ładunek wysłany!':state==='over'?'KONIEC ZMIANY':'Krata niepełna…',W/2,200);g.fillStyle='#fff';g.font='20px system-ui';
   if(state==='win'){medal(W/2,252,24,stars);g.fillStyle='#fff';g.font='bold 18px system-ui';g.fillText(['','BRĄZOWY MEDAL','SREBRNY MEDAL','ZŁOTY MEDAL'][stars],W/2,298);if(newU){g.fillStyle='#7dff8a';g.fillText('Odblokowano: '+newU,W/2,425)}g.fillStyle='#fff';g.font='20px system-ui';g.fillText('Wynik '+score+' (razem '+runScore+')',W/2,330);g.fillStyle='#f2b705';rr(380,345,200,40,10);g.fill();g.fillStyle='#222';g.font='bold 16px system-ui';g.fillText(isLast(lvl)?'Zakończ misję':'Graj dalej',480,371);g.fillStyle='#bbb';g.font='13px system-ui';g.fillText('★ ukończenie · ★★ zapas paczek · ★★★ bez stłuczek i zgryzionych'+(bad?'  (strat: '+bad+')':''),W/2,415)}
